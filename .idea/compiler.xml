@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Annotation profile for managerservicios" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.32/lombok-1.18.32.jar" />
+        </processorPath>
+        <module name="managerservicios" />
+      </profile>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="eureka-server" />
+      </profile>
+      <profile name="Annotation profile for enfermedades" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
+        </processorPath>
+        <module name="enfermedades" />
+        <module name="vacunasvitaminas" />
+        <module name="productores" />
+        <module name="notificaciones" />
+        <module name="ganado" />
+        <module name="veterinarios" />
+        <module name="citasveterinarias" />
+        <module name="propiedades" />
+        <module name="atencionesveterinarias" />
+      </profile>
+      <profile name="Annotation profile for comercializacion" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
+        </processorPath>
+        <module name="comercializacion" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="atencionesveterinarias" options="-parameters" />
+      <module name="citasveterinarias" options="-parameters" />
+      <module name="comercializacion" options="-parameters" />
+      <module name="enfermedades" options="-parameters" />
+      <module name="eureka-server" options="-parameters" />
+      <module name="ganado" options="-parameters" />
+      <module name="managerservicios" options="-parameters" />
+      <module name="notificaciones" options="-parameters" />
+      <module name="productores" options="-parameters" />
+      <module name="propiedades" options="-parameters" />
+      <module name="vacunasvitaminas" options="-parameters" />
+      <module name="veterinarios" options="-parameters" />
+    </option>
+  </component>
+</project>

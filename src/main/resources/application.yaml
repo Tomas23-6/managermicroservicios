@@ -1,0 +1,78 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: managerservicios
+  cloud:
+    gateway:
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+
+      routes:
+        - id: productores
+          uri: lb://productores
+          predicates:
+            - Path=/api/v1/productores/**
+
+        - id: propiedades
+          uri: lb://propiedades
+          predicates:
+            - Path=/api/v1/propiedades/**
+
+        - id: ganado
+          uri: lb://ganado
+          predicates:
+            - Path=/api/v1/ganado/**
+
+        - id: comercializacion
+          uri: lb://comercializacion
+          predicates:
+            - Path=/api/v1/comercializacion/**
+
+        - id: veterinarios
+          uri: lb://veterinarios
+          predicates:
+            - Path=/api/v1/veterinarios/**
+
+        - id: citas
+          uri: lb://citas
+          predicates:
+            - Path=/api/v1/citas/**
+
+        - id: enfermedades
+          uri: lb://enfermedades
+          predicates:
+            - Path=/api/v1/enfermedades/**
+
+        - id: vacunas
+          uri: lb://vacunas
+          predicates:
+            - Path=/api/v1/vacunas/**
+
+        - id: atenciones
+          uri: lb://atenciones
+          predicates:
+            - Path=/api/v1/atenciones/**
+
+        - id: notificaciones
+          uri: lb://notificaciones
+          predicates:
+            - Path=/api/v1/notificaciones/**
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    preferIpAddress: true

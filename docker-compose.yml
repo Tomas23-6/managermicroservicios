@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  # 1. Base de Datos
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: adminpassword
+      POSTGRES_DB: ganaderia_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ganaderia-network
+
+  # 2. Servidor Eureka
+  eureka-server:
+    build: ./eureka-server # Apunta a tu subcarpeta 'eureka-server'
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - ganaderia-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8761/eureka/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 3. API Gateway (La raíz actual)
+  api-gateway:
+    build: . # Como el Gateway está en la raíz, el punto "." le dice que use el Dockerfile de la raíz
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+    networks:
+      - ganaderia-network
+
+  # 4. Microservicio Ganado (Ejemplo de servicio de negocio)
+  ms-ganado:
+    build: ./ganado # Apunta a tu subcarpeta 'ganado'
+    container_name: ms-ganado
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-db:5432/ganaderia_db
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=adminpassword
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+      postgres-db:
+        condition: service_started
+    networks:
+      - ganaderia-network
+
+volumes:
+  postgres_data:
+
+networks:
+  ganaderia-network:
+    driver: bridge

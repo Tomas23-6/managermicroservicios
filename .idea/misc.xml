@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/pom.xml" />
+        <option value="$PROJECT_DIR$/citasveterinarias/pom.xml" />
+        <option value="$PROJECT_DIR$/atencionesveterinarias/pom.xml" />
+        <option value="$PROJECT_DIR$/comercializacion/pom.xml" />
+        <option value="$PROJECT_DIR$/enfermedades/pom.xml" />
+        <option value="$PROJECT_DIR$/ganado/pom.xml" />
+        <option value="$PROJECT_DIR$/notificaciones/pom.xml" />
+        <option value="$PROJECT_DIR$/productores/pom.xml" />
+        <option value="$PROJECT_DIR$/propiedades/pom.xml" />
+        <option value="$PROJECT_DIR$/vacunasvitaminas/pom.xml" />
+        <option value="$PROJECT_DIR$/veterinarios/pom.xml" />
+        <option value="$PROJECT_DIR$/eureka-server/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_25" default="true" project-jdk-name="25" project-jdk-type="JavaSDK" />
+</project>

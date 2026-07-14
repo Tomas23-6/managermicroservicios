@@ -1,0 +1,13 @@
+
+# Project exclude paths
+/atencionesveterinarias/target/
+/citasveterinarias/target/
+/comercializacion/target/
+/enfermedades/target/
+/ganado/target/
+/notificaciones/target/
+/productores/target/
+/propiedades/target/
+/target/
+/vacunasvitaminas/target/
+/veterinarios/target/
